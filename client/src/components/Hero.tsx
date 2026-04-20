@@ -137,8 +137,7 @@ export default function Hero() {
             <div className="cta-row">
               <a href="/portfolio" className="btn-primary" ref={btn1Ref}>View Work</a>
               <a href="#contact"   className="btn-ghost"   ref={btn2Ref}>Contact</a>
-              {/* TODO: replace href with live CV PDF URL */}
-              <a href="#" className="btn-ghost">Download CV</a>
+              <a href="/cv/Airin_John_CV.pdf" className="btn-ghost" download="Airin_John_CV.pdf">Download CV</a>
             </div>
           </motion.div>
 
