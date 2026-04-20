@@ -57,13 +57,11 @@ export const leadershipSkills: Skill[] = [
 export const tools = [
   "Meta Business Suite",
   "Power BI",
-  "Salesforce",
+  "COMO / Salesforce",
   "Mailchimp",
   "Asana",
   "Google Business Profile",
-  "CRM Systems",
-  "Social Media Management Tools",
+  "Iconosquare",
   "Canva",
-  "Figma",
   "Microsoft Office",
 ];

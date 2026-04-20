@@ -1,0 +1,82 @@
+Here's a clean, comprehensive Replit prompt you can send directly to your developer:
+
+---
+
+**REPLIT PROMPT — airinjohn.com fixes**
+
+Please make the following targeted changes to the site. Do not modify routing, backend logic, database schema, admin system, or component structure. Changes are content and styling only.
+
+---
+
+**1. Career Timeline — update all dates**
+
+Find the career timeline component and update the employment dates to:
+
+- Black Sheep Coffee: **April 2025 – Present**
+- Kitopi LLC: **June 2023 – January 2025**
+- Wild & The Moon: **October 2020 – May 2023**
+- Letswork: **July 2020 – October 2020**
+- Al Tamimi & Company: **May 2019 – March 2020**
+
+---
+
+**2. Job title — standardise across the entire site**
+
+Find every instance of "Marketing & Communications Manager" and "Brand Marketing Mgr" (and any variant) associated with Black Sheep Coffee and replace all of them with:
+
+**Regional Marketing Manager**
+
+This applies to: the hero data card, the career timeline, and anywhere else the title appears on the public site.
+
+---
+
+**3. Fix typo in the About section**
+
+Find the phrase:
+
+> `"l always work with the focus"`
+
+Replace with:
+
+> `"I specialise in"`
+
+(Note: the original starts with a lowercase letter `l` — not a capital `I`. Search for the exact string.)
+
+---
+
+**4. Update FILE_BS_001 portfolio entry**
+
+Find the portfolio card or entry labelled `FILE_BS_001` (Chin Chin brand campaign), currently flagged as **IN DEVELOPMENT**.
+
+Update it as follows:
+- Change status tag from **IN DEVELOPMENT** → **COMPLETE**
+- Add result: **5x ROAS achieved**
+- Campaign launched: **January 2025**
+
+If the card has a results or metrics field, populate it. If not, add the result as a subtitle or descriptor line beneath the campaign name.
+
+---
+
+**5. Fix the Tools / Skills section**
+
+Make the following changes in the tools or skills section:
+
+- "Social Media Management Tools" entry → change tool name to **Iconosquare**
+- "CRM Systems" entry → change tool name to **COMO / Salesforce**
+- **Remove "Figma"** from the tools list entirely
+
+---
+
+**6. Add a downloadable CV button**
+
+Add a **"Download CV"** button to the hero section, placed alongside the existing "VIEW WORK" and "CONTACT" CTAs.
+
+Style it as a **secondary ghost button** (matching the existing "CONTACT" button style — `border: 1px solid #E8E8EC`, transparent background, `color: #0A0A0F`, `border-radius: 0`, hover state shifts border to `rgba(163,120,255,0.35)` and text to `#A378FF`).
+
+Button label: **DOWNLOAD CV**
+
+For now, link it to `#` as a placeholder — the actual PDF URL will be supplied separately. Add a comment in the code: `// TODO: replace href with live CV PDF URL`
+
+---
+
+That's all 6 fixes. Do not make any other changes to the site.

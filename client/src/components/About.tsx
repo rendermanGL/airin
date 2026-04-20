@@ -2,11 +2,11 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const timelineEntries = [
-  { year: "2023 – PRESENT", role: "Marketing & Communications Manager", company: "Black Sheep Coffee" },
-  { year: "2023", role: "Brand Marketing Manager", company: "Kitopi LLC" },
-  { year: "2020 – 2023", role: "Brand & Communications Manager", company: "Wild & The Moon" },
-  { year: "2020", role: "Community Manager", company: "Letswork" },
-  { year: "2019 – 2020", role: "Management Trainee", company: "Al Tamimi & Company" },
+  { year: "APR 2025 – PRESENT", role: "Regional Marketing Manager", company: "Black Sheep Coffee" },
+  { year: "JUN 2023 – JAN 2025", role: "Brand Marketing Manager", company: "Kitopi LLC" },
+  { year: "OCT 2020 – MAY 2023", role: "Brand & Communications Manager", company: "Wild & The Moon" },
+  { year: "JUL 2020 – OCT 2020", role: "Community Manager", company: "Letswork" },
+  { year: "MAY 2019 – MAR 2020", role: "Management Trainee", company: "Al Tamimi & Company" },
   { year: "2017 – 2019", role: "Events Intern", company: "Fitze" },
 ];
 
@@ -39,7 +39,7 @@ export default function About() {
           >
             <h3 className="font-light text-xl text-[#0A0A0F] mb-4">My Journey</h3>
             <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
-              With over six years of experience in brand marketing and communications, I've helped scale emerging and established brands across sectors including Law, F&B, and tech-enabled services. My work spans integrated multi-channel campaigns, high-impact activations, PR planning, and creative development – l always work with the focus on aligning marketing efforts to clear business outcomes.
+              With over six years of experience in brand marketing and communications, I've helped scale emerging and established brands across sectors including Law, F&B, and tech-enabled services. My work spans integrated multi-channel campaigns, high-impact activations, PR planning, and creative development – I specialise in aligning marketing efforts to clear business outcomes.
             </p>
             <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
               Raised in Dubai, I bring both regional fluency and global perspective to the way I build brands. From branded content and in-store collaterals to influencer strategy and digital rollouts, I've consistently led campaigns that drive customer loyalty, boost retail footfall, and strengthen market positioning.

@@ -23,13 +23,13 @@ type Campaign = {
 const campaigns: Campaign[] = [
   {
     fileId: 'FILE_BS_001',
-    status: 'IN DEVELOPMENT',
+    status: 'COMPLETE',
     type: 'Multi-Channel Brand Campaign',
     image: '/multi-channel-marketing/chin-chin-brand-campaign.jpeg',
     title: 'Brand Campaign',
-    subtitle: 'Chin Chin',
+    subtitle: 'Chin Chin — Launched January 2025',
     context:
-      'Conceptualized and executed a vibrant marketing campaign featuring the tagline, "Chin Chin, So Nice, You Gotta Say it Twice!", brought to life through engaging content — brand video campaigns and curated brand jingle — and media strategies. To be launched in 2025.',
+      'Conceptualized and executed a vibrant marketing campaign featuring the tagline, "Chin Chin, So Nice, You Gotta Say it Twice!", brought to life through engaging content — brand video campaigns and curated brand jingle — and media strategies. Launched January 2025.',
     objectives: [
       'Drive brand awareness and engagement through unique, memorable brand campaigns',
       'Elevate brand presence by using creative and media-driven strategies',

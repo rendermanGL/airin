@@ -137,6 +137,8 @@ export default function Hero() {
             <div className="cta-row">
               <a href="/portfolio" className="btn-primary" ref={btn1Ref}>View Work</a>
               <a href="#contact"   className="btn-ghost"   ref={btn2Ref}>Contact</a>
+              {/* TODO: replace href with live CV PDF URL */}
+              <a href="#" className="btn-ghost">Download CV</a>
             </div>
           </motion.div>
 
@@ -212,7 +214,7 @@ export default function Hero() {
             <div className="cb-label"
               style={{ position: 'absolute', top: 'calc(-70px - 24px)', left: '-157px', transform: 'translateX(-100%)', textAlign: 'right' }}>
               <span className="cb-cat">ROLE</span>
-              Brand Marketing Mgr
+              Regional Marketing Mgr
             </div>
           </div>
 
