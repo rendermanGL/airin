@@ -49,14 +49,15 @@ const capabilities = [
 const tools = [
   "Meta Business Suite",
   "Power BI",
-  "COMO / Salesforce",
-  "Vita Mojo",
   "Mailchimp",
   "Asana",
   "Google Business Profile",
-  "Iconosquare",
+  "COMO",
+  "Salesforce",
+  "Vita Mojo",
   "Canva",
   "Microsoft Office",
+  "Iconosquare",
 ];
 
 const containerVariants = {

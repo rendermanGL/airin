@@ -2,11 +2,31 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const timelineEntries = [
-  { year: "APR 2025 – PRESENT", role: "Regional Marketing Manager", company: "Black Sheep Coffee" },
-  { year: "JUN 2023 – JAN 2025", role: "Brand Marketing Manager", company: "Kitopi LLC" },
-  { year: "OCT 2020 – MAY 2023", role: "Brand & Communications Manager", company: "Wild & The Moon" },
-  { year: "JUL 2020 – OCT 2020", role: "Community Manager", company: "Letswork" },
-  { year: "MAY 2019 – MAR 2020", role: "Management Trainee", company: "Al Tamimi & Company" },
+  {
+    year: "APR 2025 – PRESENT",
+    role: "Regional Marketing Manager",
+    company: "Black Sheep Coffee",
+  },
+  {
+    year: "JUN 2023 – JAN 2025",
+    role: "Brand Marketing Manager",
+    company: "Kitopi LLC",
+  },
+  {
+    year: "OCT 2020 – MAY 2023",
+    role: "Brand & Communications Manager",
+    company: "Wild & The Moon",
+  },
+  {
+    year: "JUL 2020 – OCT 2020",
+    role: "Community Manager",
+    company: "Letswork",
+  },
+  {
+    year: "MAY 2019 – MAR 2020",
+    role: "Management Trainee",
+    company: "Al Tamimi & Company",
+  },
   { year: "2017 – 2019", role: "Events Intern", company: "Fitze" },
 ];
 
@@ -37,18 +57,53 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <h3 className="font-light text-xl text-[#0A0A0F] mb-4">My Journey</h3>
+            <h3 className="font-light text-xl text-[#0A0A0F] mb-4">
+              My Journey
+            </h3>
             <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
-              With over six years of experience in brand marketing and communications, I've helped scale emerging and established brands across sectors including Law, F&B, and tech-enabled services. My work spans integrated multi-channel campaigns, high-impact activations, PR planning, and creative development – I specialise in aligning marketing efforts to clear business outcomes.
+              I am a Regional Marketing Manager with 6+ years of experience
+              building and scaling brands across F&B, lifestyle, and
+              tech-enabled enterprise environments in the UAE and GCC markets.
             </p>
             <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
-              Raised in Dubai, I bring both regional fluency and global perspective to the way I build brands. From branded content and in-store collaterals to influencer strategy and digital rollouts, I've consistently led campaigns that drive customer loyalty, boost retail footfall, and strengthen market positioning.
+              With a proven track record spanning GTM strategy, product
+              launches, influencer ecosystems, PR, and creative direction, I
+              consistently deliver campaigns that drive commercial results and
+              long-term brand equity.
             </p>
             <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
-              I specialize in 360-degree marketing, with expertise across digital, social, PR & media, in-store activations, and influencer marketing. I've collaborated closely with cross-functional teams and external partners to deliver cohesive brand experiences, and bring the same energy whether I'm managing a campaign calendar or reporting KPIs to leadership.
+              I currently serve as Marketing Lead for the GCC at Black Sheep
+              Coffee, owning full brand strategy and execution across digital,
+              influencer, PR, in-store, and on-ground channels while managing a
+              network of agencies and liaising with the global leadership team.
             </p>
             <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
-              What drives me is building marketing that moves the brand forward – with creativity, clarity, and commercial impact. I thrive in environments where collaboration, accountability, and insight-led decision-making shape how brands grow.
+              Previously at Kitopi, a tech-enabled cloud kitchen enterprise, I
+              led brand marketing for the second highest revenue-generating
+              brand in the portfolio, pioneering new campaign channels and
+              operating at the intersection of marketing, product, and growth
+              across a fast-paced, data-driven environment.
+            </p>
+
+            <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
+              I actively incorporate AI into my day-to-day marketing workflow,
+              from managing projects, building trackers, and creating briefs to
+              optimising research and informing campaign strategy. I am
+              constantly curious about how AI can support the creative angle of
+              marketing and it has genuinely shifted how I approach performance
+              campaigns, content ideation, and creative direction.
+            </p>
+
+            <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
+              I am passionate about environments where marketing sits at the
+              intersection of brand and commercial growth, and keen to be part
+              of something meaningful that pushes boundaries and makes a
+              difference.
+            </p>
+
+            <p className="font-light text-[0.9rem] text-[#4A4A56] leading-[1.85] mb-6">
+              If any of that resonates, I would love to connect and start a
+              conversation.
             </p>
           </motion.div>
 
@@ -118,7 +173,8 @@ export default function About() {
                     <div
                       className="glass-panel-static p-5"
                       style={{
-                        boxShadow: "inset 2px 0 0 rgba(163,120,255,0.4), inset 0 1px 0 rgba(255,255,255,0.8)",
+                        boxShadow:
+                          "inset 2px 0 0 rgba(163,120,255,0.4), inset 0 1px 0 rgba(255,255,255,0.8)",
                       }}
                     >
                       <span
