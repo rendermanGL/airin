@@ -1,235 +1,119 @@
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'wouter';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import PillarPageLayout from '@/components/portfolio/PillarPageLayout';
+import type { CaseStudy } from '@/components/portfolio/CaseStudyCard';
 
-type KPI = { value: string; label: string };
-
-type CaseFile = {
-  fileId: string;
-  status: string;
-  type: string;
-  brand: string;
-  image: string;
-  title: string;
-  subtitle: string;
-  context: string;
-  objectives: string[];
-  results: string[];
-  kpis: KPI[];
-};
-
-const caseFiles: CaseFile[] = [
+const studies: CaseStudy[] = [
   {
     fileId: 'FILE_CE_001',
-    status: 'COMPLETE',
-    type: 'Community Activation',
-    brand: 'Wild & The Moon',
-    image: '/community-engagement-images/community-workshops-events.jpg',
-    title: 'Community Workshops & Events',
-    subtitle: 'Wild & The Moon',
+    status: 'Active',
+    category: 'Influencer and community marketing',
+    title: 'Creator Ecosystem and Community Growth Programme',
+    sub: 'Black Sheep Coffee · April 2025 to Present · UAE, GCC',
     context:
-      'Designed and spearheaded a series of wellness-centric workshops and events, reinforcing the brand\'s position as a thought leader and a go-to hub for health-conscious communities.',
-    objectives: [
-      'Strengthen brand loyalty by fostering community engagement',
-      'Boost visibility in the region through cross-marketing, digital channels, word-of-mouth, and other organic measures',
+      'Built a scalable creator ecosystem focused on long-term relationships and consistent engagement. Designed and implemented a barter-first creator model. Established ambassador-style engagement and shifted content toward team-led, personality-driven formats.',
+    channels: [
+      'Creator ecosystem',
+      'Organic social',
+      'Ambassador network',
+      'Community activations',
     ],
     results: [
-      'Increased event attendance by 45% YoY, positioning the brand as a leader in health-conscious communities',
-      'Boosted social media engagement by 13% through event-related posts and interactive campaigns',
+      '500+ creators activated generating 1,000+ pieces of content',
+      '6.2M+ organic views during peak period',
+      'Barter-first model established as a scalable, low-cost acquisition system',
     ],
     kpis: [
-      { value: '+45%', label: 'Event Attendance' },
-      { value: '+13%', label: 'Social Engagement' },
-      { value: 'IRL', label: 'Activation Format' },
+      { value: '500+', label: 'Creators' },
+      { value: '1,000+', label: 'Content pieces' },
+      { value: '6.2M+', label: 'Organic views' },
     ],
   },
   {
     fileId: 'FILE_CE_002',
-    status: 'COMPLETE',
-    type: 'Experience Marketing',
-    brand: 'Kava & Chai',
-    image: '/community-engagement-images/in-store-experience.png',
-    title: 'In-store Experience',
-    subtitle: 'Kava & Chai',
+    status: 'Complete',
+    category: 'Experiential and community marketing',
+    title: 'Community Building, Experiential Events, and Brand Collaborations',
+    sub: 'Wild & The Moon · October 2020 to May 2023 · UAE, KSA',
     context:
-      'Organized multiple PR campaigns and in-store activations, including collaboration with a local artist to draw portraits in-store.',
-    objectives: [
-      'Elevate brand image and establish brand as a local go-to cafe chain',
-      'Generate a "digital buzz" to drive traffic in-store and boost online engagement',
+      'Expanded the brand beyond a quick-service format into experience-led engagement aligned with its wellness positioning. Planned and executed experiential programmes including workshops, collaborations, and activations. Launched a Ramadan supper club format and developed educational event formats with wellness partners.',
+    channels: [
+      'Experiential events',
+      'Brand partnerships',
+      'Influencer engagement',
+      'PR',
+      'Social amplification',
     ],
     results: [
-      'Secured organic media coverage in top publications, including Time Out Dubai and WhatsOn, enhancing brand credibility and reach',
-      'Boosted social media engagement by 45% through targeted digital strategies — UGC and organic PR',
-      'Increased in-store foot traffic by 65% during activations, driving both sales and customer engagement',
-      'Partnered with over 50 local influencers on a barter basis, from food bloggers to lifestyle creators, significantly expanding brand exposure and created UGC',
+      'Increased event attendance and footfall across activations',
+      'PR coverage secured across UAE lifestyle publications',
+      'Brand positioning strengthened within wellness communities',
     ],
     kpis: [
-      { value: '+45%', label: 'Social Engagement' },
-      { value: '+65%', label: 'Foot Traffic' },
-      { value: '50+', label: 'Influencers' },
+      { value: 'UAE · KSA', label: 'Markets' },
+      { value: 'PR', label: 'Coverage secured' },
+      { value: 'Complete', label: 'Status' },
+    ],
+  },
+  {
+    fileId: 'FILE_CE_003',
+    status: 'Complete',
+    category: 'Experience marketing and in-store activation',
+    title: 'In-Store Experience and Community Activation',
+    sub: 'Kitopi · 2023 · UAE',
+    context:
+      'Developed and executed an in-store activation designed to increase footfall, drive organic engagement, and create a memorable brand experience within a high-traffic retail environment. The concept centred around personalised caricature illustrations on coffee cups, transforming a standard purchase into a shareable brand interaction.',
+    channels: [
+      'In-store activation',
+      'UGC and organic social',
+      'Influencer engagement',
+      'PR and editorial coverage',
+    ],
+    results: [
+      '45% increase in social engagement',
+      '65% uplift in in-store foot traffic',
+      'Coverage secured across Time Out Dubai and What\'s On',
+      '50+ creators engaged generating organic content',
+    ],
+    kpis: [
+      { value: '+65%', label: 'Foot traffic' },
+      { value: '+45%', label: 'Social engagement' },
+      { value: '50+', label: 'Creators' },
+    ],
+  },
+  {
+    fileId: 'FILE_CE_004',
+    status: 'Complete',
+    category: 'Brand partnerships and experiential marketing',
+    title: 'Brand Collaborations and Large Scale Event Activations',
+    sub: 'Kitopi · June 2023 to January 2025 · UAE',
+    context:
+      'Opportunity to extend brand presence beyond delivery platforms through high-visibility partnerships and event activations. Led co-branded campaigns and coordinated activations at major events. Managed end-to-end execution across partnerships and events.',
+    channels: [
+      'In-store experiences',
+      'Event activations',
+      'Co-branded campaigns',
+      'Social amplification',
+    ],
+    results: [
+      'Brand presence secured at Formula One Abu Dhabi and COP28',
+      'Co-branded partnerships with Red Bull and Humantra delivered strong visibility',
+      'Contributed to portfolio-wide growth through partnership and event marketing',
+    ],
+    kpis: [
+      { value: 'F1 · COP28', label: 'Events' },
+      { value: '02', label: 'Brand partners' },
+      { value: 'Complete', label: 'Status' },
     ],
   },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: 'easeOut', delay },
-  }),
-};
-
 export default function CustomerEngagement() {
-  useEffect(() => {
-    const reveals = document.querySelectorAll('.case-reveal');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Navbar />
-
-      <main className="engage-page">
-        <div className="hud-grid-bg" />
-
-        <section className="strat-wrap">
-          <header className="strat-head">
-            <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05}>
-              <nav className="strat-breadcrumb">
-                <Link href="/">Home</Link>
-                <span className="sep">/</span>
-                <Link href="/portfolio">Portfolio</Link>
-                <span className="sep">/</span>
-                <span style={{ color: '#0A0A0F' }}>Customer Experience & Community Engagement</span>
-              </nav>
-
-              <div className="strat-label">// Case Files · Customer Engagement</div>
-              <h1 className="strat-title">Customer Experience & Community Engagement</h1>
-              <p className="strat-sub">
-                Community-driven activations and experience-led marketing that build brand loyalty,
-                drive foot traffic, and create lasting connections with health-conscious audiences
-                across the UAE.
-              </p>
-
-              <div className="strat-meta">
-                <div className="strat-meta-tile">
-                  <span className="strat-meta-val" style={{ color: '#A378FF' }}>
-                    02 Files
-                  </span>
-                  <span className="strat-meta-lbl">Campaigns</span>
-                </div>
-                <div className="strat-meta-tile">
-                  <span className="strat-meta-val">Community</span>
-                  <span className="strat-meta-lbl">Focus</span>
-                </div>
-                <div className="strat-meta-tile">
-                  <span className="strat-meta-val">UAE</span>
-                  <span className="strat-meta-lbl">Market</span>
-                </div>
-                <div className="strat-meta-tile">
-                  <span className="strat-meta-val">Experience-Led</span>
-                  <span className="strat-meta-lbl">Approach</span>
-                </div>
-              </div>
-            </motion.div>
-          </header>
-
-          <section className="strat-list">
-            {caseFiles.map((c, index) => (
-              <div
-                key={c.fileId}
-                className="case-file case-reveal"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="case-corner tl" />
-                <div className="case-corner tr" />
-
-                <div className="case-top">
-                  <span className="case-file-id">
-                    <span className="fid">{c.fileId}</span>
-                  </span>
-                  <span className="case-status">● {c.status}</span>
-                </div>
-
-                <div className={`case-grid ${index % 2 === 1 ? 'reverse' : ''}`}>
-                  <div className="case-media">
-                    <div className="case-image-wrap">
-                      <img src={c.image} alt={c.title} className="case-image" />
-                      <div className="case-scan" />
-                    </div>
-                    <div className="case-pills">
-                      <span className="case-pill featured">{c.type}</span>
-                      <span className="case-pill featured">{c.brand}</span>
-                    </div>
-                  </div>
-
-                  <div className="case-body">
-                    <div className="case-type">{c.type}</div>
-                    <h3 className="case-title">{c.title}</h3>
-                    <p className="case-subtitle">{c.subtitle}</p>
-
-                    <div className="case-sections">
-                      <div className="case-block">
-                        <div className="case-block-label">Context</div>
-                        <p className="case-copy">{c.context}</p>
-                      </div>
-
-                      <div className="case-block">
-                        <div className="case-block-label">Strategic Objectives</div>
-                        <div className="case-list">
-                          {c.objectives.map((obj, i) => (
-                            <div key={i} className="case-list-item">{obj}</div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="case-block">
-                        <div className="case-block-label">Results</div>
-                        <div className="case-list">
-                          {c.results.map((res, i) => (
-                            <div key={i} className="case-list-item">{res}</div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="case-kpis">
-                      {c.kpis.map((kpi) => (
-                        <div key={kpi.label} className="case-kpi">
-                          <span className="case-kpi-val">{kpi.value}</span>
-                          <span className="case-kpi-lbl">{kpi.label}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </section>
-        </section>
-      </main>
-
-      <Footer />
-    </motion.div>
+    <PillarPageLayout
+      fileLabel="FILE_CE"
+      pillarLabel="COMMUNITY AND ENGAGEMENT"
+      title="Community and Engagement"
+      description="Community-led growth through creators, activations, and partnerships built on authentic relationships and long-term brand affinity."
+      studies={studies}
+    />
   );
 }

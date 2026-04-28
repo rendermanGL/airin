@@ -1824,3 +1824,352 @@ body { cursor: none; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================================================
+   PORTFOLIO REBUILD — April 2026
+   Card-only system, no images, sharp corners, glassmorphism
+   ======================================================================== */
+
+.pf-page {
+  position: relative;
+  min-height: 100vh;
+  background: #FFFFFF;
+  color: #0A0A0F;
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 140px 0 100px;
+  overflow: hidden;
+}
+
+.pf-wrap {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  z-index: 2;
+}
+
+.pf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #8A8A96;
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: color 200ms ease;
+}
+.pf-back:hover { color: #A378FF; }
+
+.pf-sec-label {
+  font-size: 0.65rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #8A8A96;
+  margin-bottom: 16px;
+}
+.pf-sec-label .pf-mark {
+  color: #A378FF;
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+.pf-h1 {
+  font-weight: 300;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.02em;
+  color: #0A0A0F;
+  margin: 0 0 20px;
+  line-height: 1.1;
+}
+
+.pf-desc {
+  max-width: 760px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #4A4A56;
+  line-height: 1.85;
+  margin: 0 0 32px;
+}
+
+.pf-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.07);
+  margin: 32px 0;
+}
+
+/* Filter tabs */
+.pf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 0;
+}
+.pf-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 8px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #8A8A96;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.pf-tab:hover { color: #A378FF; }
+.pf-tab.active {
+  color: #A378FF;
+  border-bottom-color: #A378FF;
+}
+
+/* Grid */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: transparent;
+}
+.pf-grid .pf-span-2 {
+  grid-column: span 2;
+}
+@media (max-width: 768px) {
+  .pf-grid { grid-template-columns: 1fr; }
+  .pf-grid .pf-span-2 { grid-column: span 1; }
+}
+
+/* Card */
+.pf-card {
+  position: relative;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+  padding: 32px 28px 24px;
+  transition: background 400ms ease, border-color 400ms ease, box-shadow 400ms ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.pf-card.in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 700ms ease, transform 700ms ease,
+              background 400ms ease, border-color 400ms ease, box-shadow 400ms ease;
+}
+.pf-card:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(163, 120, 255, 0.3);
+  box-shadow: 0 0 40px rgba(163, 120, 255, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* Corner brackets */
+.pf-card .pfc-tl,
+.pf-card .pfc-tr,
+.pf-card .pfc-bl,
+.pf-card .pfc-br {
+  position: absolute;
+  width: 8px; height: 8px;
+  pointer-events: none;
+}
+.pf-card .pfc-tl { top: 6px; left: 6px;
+  border-top: 1px solid rgba(163,120,255,0.4);
+  border-left: 1px solid rgba(163,120,255,0.4);
+}
+.pf-card .pfc-tr { top: 6px; right: 6px;
+  border-top: 1px solid rgba(163,120,255,0.4);
+  border-right: 1px solid rgba(163,120,255,0.4);
+}
+.pf-card .pfc-bl { bottom: 6px; left: 6px;
+  border-bottom: 1px solid rgba(163,120,255,0.4);
+  border-left: 1px solid rgba(163,120,255,0.4);
+}
+.pf-card .pfc-br { bottom: 6px; right: 6px;
+  border-bottom: 1px solid rgba(163,120,255,0.4);
+  border-right: 1px solid rgba(163,120,255,0.4);
+}
+
+/* Pillar card structure */
+.pf-card-id {
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #8A8A96;
+  margin-bottom: 14px;
+}
+.pf-card-cat {
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #A378FF;
+  margin-bottom: 16px;
+}
+.pf-card-title {
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #0A0A0F;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.pf-card-sub {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #8A8A96;
+  margin: 0 0 16px;
+  letter-spacing: 0.02em;
+}
+.pf-card-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #4A4A56;
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+.pf-card-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+.pf-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #A378FF;
+  transition: gap 200ms ease;
+}
+.pf-card:hover .pf-card-link { gap: 12px; }
+
+/* Case study card additions */
+.pf-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+.pf-status {
+  font-size: 0.55rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.pf-status.active {
+  color: #A378FF;
+  background: rgba(163,120,255,0.06);
+  border-color: rgba(163,120,255,0.28);
+}
+.pf-status.complete {
+  color: #00C87A;
+  background: rgba(0,200,122,0.06);
+  border-color: rgba(0,200,122,0.3);
+}
+
+.pf-block-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #8A8A96;
+  margin-bottom: 12px;
+}
+
+.pf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.pf-pill {
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #4A4A56;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 5px 10px;
+}
+
+.pf-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pf-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #4A4A56;
+  line-height: 1.6;
+}
+.pf-result::before {
+  content: '';
+  flex-shrink: 0;
+  width: 4px;
+  height: 1px;
+  background: #A378FF;
+  margin-top: 11px;
+}
+
+.pf-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 16px 0 0;
+}
+.pf-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pf-kpi-val {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #A378FF;
+  letter-spacing: -0.01em;
+}
+.pf-kpi-lbl {
+  font-size: 0.55rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8A8A96;
+}
+
+.pf-section-stack { display: flex; flex-direction: column; gap: 0; }
+.pf-section-stack > * + * {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+@media (max-width: 600px) {
+  .pf-page { padding: 120px 0 80px; }
+  .pf-wrap { padding: 0 20px; }
+  .pf-card { padding: 28px 22px 22px; }
+  .pf-kpis { grid-template-columns: 1fr; gap: 10px; }
+  .pf-tabs { gap: 16px; }
+}

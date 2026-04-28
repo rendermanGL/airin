@@ -1,192 +1,101 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { useEffect, useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'wouter';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-type Metric = {
-  value: string;
-  label: string;
-};
-
-type PortfolioItem = {
+type Pillar = {
   id: string;
   fileId: string;
-  status: string;
+  filterKey: 'GTM' | 'BRAND' | 'PERFORMANCE' | 'COMMUNITY' | 'CREDENTIALS';
+  category: string;
   title: string;
   description: string;
-  category: string;
-  tags: string[];
-  year: string;
   href: string;
-  image?: string;
-  metrics: Metric[];
+  fullWidth?: boolean;
 };
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: "easeOut", delay },
-  }),
-};
-
-const portfolioItems: PortfolioItem[] = [
+const pillars: Pillar[] = [
   {
-    id: "strategic-marketing",
-    fileId: "FILE_2025_001",
-    status: "COMPLETE",
-    title: "Strategic Marketing",
+    id: 'gtm',
+    fileId: 'FILE_GTM',
+    filterKey: 'GTM',
+    category: 'Go-to-market · Product launches',
+    title: 'Go-To-Market and Product Launches',
     description:
-      "Campaign strategy, go-to-market planning, product launches, and integrated multi-channel work designed to build brand visibility and commercial impact.",
-    category: "Brand Strategy · Campaign Systems",
-    tags: ["Featured", "UAE", "GCC"],
-    year: "2019–2025",
-    href: "/portfolio/strategic-marketing",
-    image: "/portfolio-images/strategic-marketing.jpg",
-    metrics: [
-      { value: "Multi", label: "Channels" },
-      { value: "UAE", label: "Market" },
-      { value: "6+ Yrs", label: "Timeline" },
-    ],
+      'New product introductions, seasonal activations, and market entry campaigns driving commercial impact across the UAE and GCC.',
+    href: '/portfolio/go-to-market',
   },
   {
-    id: "customer-engagement",
-    fileId: "FILE_2024_007",
-    status: "COMPLETE",
-    title: "Customer Engagement",
+    id: 'bbs',
+    fileId: 'FILE_BBS',
+    filterKey: 'BRAND',
+    category: 'Brand building · Storytelling',
+    title: 'Brand Building and Storytelling',
     description:
-      "Community-led campaigns, engagement mechanics, creator activations, and audience participation systems designed to deepen brand interaction.",
-    category: "Community · Engagement",
-    tags: ["Engagement", "Activation", "Audience"],
-    year: "2020–2025",
-    href: "/portfolio/customer-engagement",
-    image: "/portfolio-images/customer-engagement.png",
-    metrics: [
-      { value: "CRM", label: "Touchpoints" },
-      { value: "Social", label: "Channels" },
-      { value: "Live", label: "Activation" },
-    ],
+      'Building brand presence, voice, and identity through creative campaigns and narrative-led marketing that drives long-term brand equity.',
+    href: '/portfolio/brand-storytelling',
   },
   {
-    id: "brand-storytelling",
-    fileId: "FILE_2024_003",
-    status: "COMPLETE",
-    title: "Brand Storytelling",
+    id: 'pgm',
+    fileId: 'FILE_PGM',
+    filterKey: 'PERFORMANCE',
+    category: 'Performance · Growth marketing',
+    title: 'Performance and Growth Marketing',
     description:
-      "Narrative systems, brand voice, social storytelling, campaign copy, and editorial-style messaging built to sharpen positioning and emotional resonance.",
-    category: "Content · Narrative",
-    tags: ["Copy", "Voice", "Story"],
-    year: "2019–2025",
-    href: "/portfolio/brand-storytelling",
-    image: "/portfolio-images/brand-storytelling.png",
-    metrics: [
-      { value: "Voice", label: "System" },
-      { value: "Social", label: "Content" },
-      { value: "Brand", label: "Narrative" },
-    ],
+      'Data-led campaign execution, channel innovation, and scalable growth systems across owned, earned, and third-party platforms.',
+    href: '/portfolio/strategic-marketing',
   },
   {
-    id: "awards-recognition",
-    fileId: "FILE_2023_011",
-    status: "COMPLETE",
-    title: "Awards & Recognition",
+    id: 'ce',
+    fileId: 'FILE_CE',
+    filterKey: 'COMMUNITY',
+    category: 'Community · Engagement',
+    title: 'Community and Engagement',
     description:
-      "Industry recognition, shortlisted work, awards entries, and credibility signals that support strategic and creative marketing capability.",
-    category: "Credentials · Industry Recognition",
-    tags: ["Awards", "Recognition", "Proof"],
-    year: "Selected",
-    href: "/portfolio/awards-recognition",
-    image: "/portfolio-images/awards-recognition.jpg",
-    metrics: [
-      { value: "Cred.", label: "Signal" },
-      { value: "Brand", label: "Trust" },
-      { value: "Case", label: "Proof" },
-    ],
+      'Influencer ecosystems, experiential activations, and community-led growth built through authentic relationships and long-term brand affinity.',
+    href: '/portfolio/customer-engagement',
   },
   {
-    id: "content-writing",
-    fileId: "FILE_2023_005",
-    status: "COMPLETE",
-    title: "Content Writing Samples",
+    id: 'cr',
+    fileId: 'FILE_CR',
+    filterKey: 'CREDENTIALS',
+    category: 'Credentials · Recognition · Writing',
+    title: 'Awards, Recognition and Writing',
     description:
-      "Selected writing samples spanning marketing copy, editorial content, structured messaging, and branded writing across formats.",
-    category: "Writing · Copy Samples",
-    tags: ["Writing", "Samples", "Editorial"],
-    year: "Selected",
-    href: "/portfolio/content-writing",
-    image: "/portfolio-images/content-writing.jpg",
-    metrics: [
-      { value: "Docs", label: "Viewer" },
-      { value: "Copy", label: "Formats" },
-      { value: "Brand", label: "Voice" },
-    ],
+      'Industry recognition, earned media value, and selected writing samples spanning press releases, award submissions, and email campaigns across the UAE and GCC.',
+    href: '/portfolio/awards-recognition',
+    fullWidth: true,
   },
 ];
 
-const filterOptions = ["All", "Brand", "Growth", "Content"];
-
-function matchesFilter(item: PortfolioItem, filter: string) {
-  if (filter === "All") return true;
-
-  const haystack = [item.title, item.description, item.category, ...item.tags]
-    .join(" ")
-    .toLowerCase();
-
-  if (filter === "Brand") {
-    return (
-      haystack.includes("brand") ||
-      haystack.includes("strategy") ||
-      haystack.includes("story")
-    );
-  }
-
-  if (filter === "Growth") {
-    return (
-      haystack.includes("engagement") ||
-      haystack.includes("audience") ||
-      haystack.includes("activation")
-    );
-  }
-
-  if (filter === "Content") {
-    return (
-      haystack.includes("content") ||
-      haystack.includes("copy") ||
-      haystack.includes("writing") ||
-      haystack.includes("editorial")
-    );
-  }
-
-  return true;
-}
+const tabs = ['ALL', 'GTM', 'BRAND', 'PERFORMANCE', 'COMMUNITY', 'CREDENTIALS'] as const;
+type Tab = typeof tabs[number];
 
 export default function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeTab, setActiveTab] = useState<Tab>('ALL');
 
-  const filteredItems = useMemo(() => {
-    return portfolioItems.filter((item) => matchesFilter(item, activeFilter));
-  }, [activeFilter]);
+  const visible = useMemo(
+    () => (activeTab === 'ALL' ? pillars : pillars.filter((p) => p.filterKey === activeTab)),
+    [activeTab],
+  );
 
   useEffect(() => {
-    const reveals = document.querySelectorAll(".portfolio-reveal");
-
+    const reveals = document.querySelectorAll('.pf-reveal');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in");
+            entry.target.classList.add('in');
             observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.12 },
     );
-
     reveals.forEach((el) => observer.observe(el));
-
     return () => observer.disconnect();
-  }, [activeFilter]);
+  }, [activeTab]);
 
   return (
     <motion.div
@@ -197,136 +106,70 @@ export default function Portfolio() {
     >
       <Navbar />
 
-      <section className="portfolio-dossier-page">
-        <div className="hud-grid-bg" />
-
-        <div className="portfolio-dossier-wrap">
+      <main className="pf-page">
+        <div className="pf-wrap">
           <motion.div
-            className="portfolio-sec-head"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.06}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <div className="portfolio-sec-left">
-              <div className="portfolio-sec-label">
-                Case Files · Active Portfolio
-              </div>
-              <h1 className="portfolio-sec-title">Portfolio</h1>
-              <p className="portfolio-sec-sub">
-                A structured archive of strategic marketing, engagement,
-                storytelling, awards, and writing work across the UAE and GCC.
-                Each file opens into a deeper layer of portfolio content.
-              </p>
+            <div className="pf-sec-label">
+              <span className="pf-mark">//</span>
+              CASE FILES · ACTIVE PORTFOLIO
             </div>
+            <h1 className="pf-h1">Portfolio</h1>
+            <p className="pf-desc">
+              Six plus years of brand and growth marketing across consumer, lifestyle, and
+              tech-enabled enterprise environments in the UAE and GCC. Five disciplines.
+              Selected case studies. Each file opens into a deeper layer of portfolio content.
+            </p>
 
-            <div className="portfolio-sec-right">
-              <span className="portfolio-count">
-                {String(filteredItems.length).padStart(2, "0")} FILES
-              </span>
-
-              <div
-                className="portfolio-filter"
-                role="tablist"
-                aria-label="Portfolio filters"
-              >
-                {filterOptions.map((filter) => (
-                  <button
-                    key={filter}
-                    type="button"
-                    className={`portfolio-filter-btn ${activeFilter === filter ? "active" : ""}`}
-                    onClick={() => setActiveFilter(filter)}
-                    aria-pressed={activeFilter === filter}
-                  >
-                    {filter}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {filteredItems.length === 0 ? (
-            <div className="portfolio-empty">
-              No matching files found for this filter.
-            </div>
-          ) : (
-            <div className="dos-grid">
-              {filteredItems.map((item, index) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  className="dos-card portfolio-reveal"
-                  style={{ animationDelay: `${index * 80}ms` }}
+            <div className="pf-tabs" role="tablist" aria-label="Portfolio filters">
+              {tabs.map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab}
+                  className={`pf-tab ${activeTab === tab ? 'active' : ''}`}
+                  onClick={() => setActiveTab(tab)}
+                  data-testid={`tab-${tab.toLowerCase()}`}
                 >
-                  <div className="dos-corner dcc-tl" />
-                  <div className="dos-corner dcc-tr" />
-
-                  <div className="dos-file-id">
-                    <span>
-                      <span className="fid-num">{item.fileId}</span>
-                    </span>
-                    <span className="dos-status">● {item.status}</span>
-                  </div>
-
-                  <div className="dos-thumb">
-                    <div className="dos-thumb-inner">
-                      {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="dos-thumb-img"
-                          onError={(e) => {
-                            const img = e.currentTarget;
-                            img.style.display = "none";
-                            const fallback =
-                              img.nextElementSibling as HTMLElement | null;
-                            if (fallback) fallback.style.display = "block";
-                          }}
-                        />
-                      ) : null}
-
-                      <div
-                        className="dos-thumb-placeholder"
-                        style={{ display: item.image ? "none" : "block" }}
-                        aria-hidden={item.image ? "true" : "false"}
-                      />
-                    </div>
-
-                    <div className="dos-thumb-scan" />
-                  </div>
-
-                  <div className="dos-cat">{item.category}</div>
-                  <div className="dos-title">{item.title}</div>
-                  <div className="dos-desc">{item.description}</div>
-
-                  <div className="dos-meta-line">
-                    <span className="dos-meta-pill featured">{item.year}</span>
-                    {item.tags.map((tag) => (
-                      <span key={tag} className="dos-meta-pill">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="dos-metrics">
-                    {item.metrics.map((metric) => (
-                      <div
-                        key={`${item.id}-${metric.label}`}
-                        className="dos-metric"
-                      >
-                        <span className="dos-m-val">{metric.value}</span>
-                        <span className="dos-m-lbl">{metric.label}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <span className="dos-arrow">Open File →</span>
-                </a>
+                  {tab}
+                </button>
               ))}
             </div>
-          )}
+
+            <div className="pf-divider" />
+          </motion.div>
+
+          <div className="pf-grid">
+            {visible.map((p, index) => (
+              <Link
+                key={p.id}
+                href={p.href}
+                className={`pf-card pf-reveal ${p.fullWidth ? 'pf-span-2' : ''}`}
+                style={{ transitionDelay: `${index * 80}ms` }}
+                data-testid={`pillar-${p.id}`}
+              >
+                <span className="pfc-tl" />
+                <span className="pfc-tr" />
+                <span className="pfc-bl" />
+                <span className="pfc-br" />
+
+                <div className="pf-card-id">{p.fileId}</div>
+                <div className="pf-card-cat">{p.category}</div>
+                <h3 className="pf-card-title">{p.title}</h3>
+                <p className="pf-card-desc">{p.description}</p>
+
+                <div className="pf-card-foot">
+                  <span className="pf-card-link">Open File →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-      </section>
+      </main>
 
       <Footer />
     </motion.div>

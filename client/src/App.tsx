@@ -10,6 +10,7 @@ import StrategicMarketing from "@/pages/StrategicMarketing";
 import CustomerEngagement from "@/pages/CustomerEngagement";
 import BrandStorytelling from "@/pages/BrandStorytelling";
 import AwardsRecognition from "@/pages/AwardsRecognition";
+import GoToMarketPage from "@/pages/portfolio/GoToMarketPage";
 import ContentWritingSamples from "@/pages/ContentWritingSamples";
 import DocumentViewer from "@/pages/DocumentViewer";
 import AdminLogin from "@/pages/AdminLogin";
@@ -23,6 +24,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/portfolio" component={Portfolio} />
+        <Route path="/portfolio/go-to-market" component={GoToMarketPage} />
         <Route path="/portfolio/strategic-marketing" component={StrategicMarketing} />
         <Route path="/portfolio/customer-engagement" component={CustomerEngagement} />
         <Route path="/portfolio/brand-storytelling" component={BrandStorytelling} />
