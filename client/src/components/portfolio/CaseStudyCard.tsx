@@ -42,7 +42,7 @@ export default function CaseStudyCard({ study }: Props) {
         <>
           <div className="pf-divider" style={{ margin: '4px 0 18px' }} />
 
-          <div className="pf-block-label">Strategic Objectives</div>
+          <div className="pf-block-label">Objectives</div>
           <div className="pf-results" style={{ marginBottom: 18 }}>
             {study.objectives.map((o, i) => (
               <div key={i} className="pf-result">{o}</div>
@@ -53,7 +53,7 @@ export default function CaseStudyCard({ study }: Props) {
 
       <div className="pf-divider" style={{ margin: '4px 0 18px' }} />
 
-      <div className="pf-block-label">Channel Strategy</div>
+      <div className="pf-block-label">Channels</div>
       <div className="pf-pills" style={{ marginBottom: 18 }}>
         {study.channels.map((c) => (
           <span key={c} className="pf-pill">{c}</span>
