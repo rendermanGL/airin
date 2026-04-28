@@ -10,6 +10,11 @@ const studies: CaseStudy[] = [
     sub: 'Kitopi · June 2023 to January 2025 · UAE, GCC',
     context:
       'Performance marketing was central to driving commercial outcomes across a multi-brand portfolio within a tech-enabled environment. Led performance strategy across multiple brands — developed campaign frameworks, audience segmentation, and messaging strategies. Delivered regular reporting to senior leadership.',
+    objectives: [
+      'Lead performance marketing strategy across multiple brands in a high-accountability environment',
+      'Develop audience strategies and messaging frameworks to maximise paid channel ROI',
+      'Deliver regular C-suite reporting with data-driven insights and forward strategic recommendations',
+    ],
     channels: [
       'Paid social campaigns',
       'Aggregator promotions',
@@ -35,6 +40,11 @@ const studies: CaseStudy[] = [
     sub: 'Black Sheep Coffee · 2025 to Present · UAE, GCC',
     context:
       'Led the expansion of Black Sheep Coffee\'s communication ecosystem by activating new high-impact channels and building a structured, repeatable system across owned and third-party platforms. Identified untapped opportunities within existing agreements to unlock high-visibility placements.',
+    objectives: [
+      'Unlock high-impact third-party channels to extend brand visibility beyond social media',
+      'Build and operationalise owned media channels from scratch with a consistent communications cadence',
+      'Establish a structured PR and earned media programme to drive brand credibility and coverage',
+    ],
     channels: [
       'Digital OOH placements',
       'Third-party app push notifications',
@@ -60,6 +70,11 @@ const studies: CaseStudy[] = [
     sub: 'Wild & The Moon · Summer 2021 to 2022 · UAE',
     context:
       'Summer slowdown required a conversion-led campaign without compromising brand positioning. Developed and executed a targeted performance campaign with a time-bound promotional mechanic designed to drive sales during a traditionally low-traffic period.',
+    objectives: [
+      'Drive incremental revenue during a traditionally low-performing trading period',
+      'Use a clear promotional mechanic to create urgency without diluting brand perception',
+      'Validate the effectiveness of time-bound value-led campaigns for future seasonal planning',
+    ],
     channels: [
       'Paid digital',
       'Social advertising',

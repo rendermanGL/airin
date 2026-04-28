@@ -7,6 +7,7 @@ export type CaseStudy = {
   title: string;
   sub: string;
   context: string;
+  objectives?: string[];
   channels: string[];
   results: string[];
   kpis: CaseStudyKPI[];
@@ -36,6 +37,19 @@ export default function CaseStudyCard({ study }: Props) {
       <div className="pf-divider" style={{ margin: '4px 0 18px' }} />
 
       <p className="pf-card-desc">{study.context}</p>
+
+      {study.objectives && study.objectives.length > 0 && (
+        <>
+          <div className="pf-divider" style={{ margin: '4px 0 18px' }} />
+
+          <div className="pf-block-label">Strategic Objectives</div>
+          <div className="pf-results" style={{ marginBottom: 18 }}>
+            {study.objectives.map((o, i) => (
+              <div key={i} className="pf-result">{o}</div>
+            ))}
+          </div>
+        </>
+      )}
 
       <div className="pf-divider" style={{ margin: '4px 0 18px' }} />
 

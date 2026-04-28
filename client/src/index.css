@@ -2114,7 +2114,6 @@ body { cursor: none; }
 .pf-results {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 .pf-result {
   display: flex;
@@ -2123,15 +2122,23 @@ body { cursor: none; }
   font-size: 0.8rem;
   font-weight: 300;
   color: #4A4A56;
-  line-height: 1.6;
+  line-height: 1.75;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
+.pf-result:first-child { padding-top: 0; }
+.pf-result:last-child { border-bottom: 0; padding-bottom: 0; }
 .pf-result::before {
   content: '';
   flex-shrink: 0;
   width: 4px;
   height: 1px;
-  background: #A378FF;
+  background: rgba(163, 120, 255, 0.5);
   margin-top: 11px;
+}
+.pf-block-label {
+  color: #A378FF;
+  letter-spacing: 0.13em;
 }
 
 .pf-kpis {

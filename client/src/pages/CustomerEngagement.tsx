@@ -10,6 +10,11 @@ const studies: CaseStudy[] = [
     sub: 'Black Sheep Coffee · April 2025 to Present · UAE, GCC',
     context:
       'Built a scalable creator ecosystem focused on long-term relationships and consistent engagement. Designed and implemented a barter-first creator model. Established ambassador-style engagement and shifted content toward team-led, personality-driven formats.',
+    objectives: [
+      'Build a structured barter-first creator programme focused on long-term brand relationships',
+      'Establish a consistent monthly cadence of creator engagement and organic content output',
+      'Drive community growth through experiential activations and on-ground brand moments',
+    ],
     channels: [
       'Creator ecosystem',
       'Organic social',
@@ -61,6 +66,11 @@ const studies: CaseStudy[] = [
     sub: 'Kitopi · 2023 · UAE',
     context:
       'Developed and executed an in-store activation designed to increase footfall, drive organic engagement, and create a memorable brand experience within a high-traffic retail environment. The concept centred around personalised caricature illustrations on coffee cups, transforming a standard purchase into a shareable brand interaction.',
+    objectives: [
+      'Drive significant footfall and in-store traffic through a memorable and shareable activation mechanic',
+      'Generate organic digital buzz through influencer engagement and UGC without paid amplification',
+      'Secure earned media coverage in top-tier UAE publications to elevate brand credibility',
+    ],
     channels: [
       'In-store activation',
       'UGC and organic social',
@@ -87,6 +97,11 @@ const studies: CaseStudy[] = [
     sub: 'Kitopi · June 2023 to January 2025 · UAE',
     context:
       'Opportunity to extend brand presence beyond delivery platforms through high-visibility partnerships and event activations. Led co-branded campaigns and coordinated activations at major events. Managed end-to-end execution across partnerships and events.',
+    objectives: [
+      'Elevate brand presence beyond delivery platforms through high-visibility partnerships',
+      'Create branded in-store and on-ground experiences to drive footfall and community engagement',
+      'Secure brand presence at the UAE\'s highest-profile annual events',
+    ],
     channels: [
       'In-store experiences',
       'Event activations',

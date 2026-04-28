@@ -10,6 +10,11 @@ const studies: CaseStudy[] = [
     sub: 'Black Sheep Coffee · April 2025 to Present · UAE, GCC',
     context:
       'A globally recognised brand entering the GCC without a defined regional voice or content system. Built the regional Social Media Toolkit integrating global guidelines with local relevance. Established a team-led content format, introduced leadership storytelling, and directed creative strategy across all channels.',
+    objectives: [
+      'Build the regional brand framework, content strategy, and agency structure from the ground up',
+      'Establish a local brand playbook integrating global standards with GCC market requirements',
+      'Develop authentic brand storytelling that drives community connection and brand credibility',
+    ],
     channels: [
       'Social media',
       'Influencer ecosystem',
@@ -36,6 +41,11 @@ const studies: CaseStudy[] = [
     sub: 'Wild & The Moon · October 2020 to May 2023 · UAE, KSA, France, Netherlands',
     context:
       'Brand with strong physical presence but limited digital identity and community in the GCC. Built digital presence from zero — developed content strategy, scaled creator ecosystem, led brand collaborations, and supported multi-market campaigns across four markets.',
+    objectives: [
+      'Build the brand\'s digital presence and social media identity from zero in the GCC market',
+      'Establish a creator ecosystem to drive consistent organic content and community growth',
+      'Expand brand reach through collaborations and multi-market campaign coordination',
+    ],
     channels: [
       'Social media',
       'Influencer ecosystem',
@@ -62,6 +72,11 @@ const studies: CaseStudy[] = [
     sub: 'Kitopi · June 2023 to January 2025 · UAE, GCC',
     context:
       'Managing multiple brands within the Kitopi portfolio required building distinct identities and ensuring consistent storytelling across each concept while maintaining commercial performance. Developed brand positioning and campaign narratives across multiple brands, aligned with creative and culinary teams to ensure product storytelling matched brand identity.',
+    objectives: [
+      'Develop distinct brand positioning and campaign narratives across a multi-brand portfolio',
+      'Maintain consistent storytelling across social, aggregator, and in-store touchpoints simultaneously',
+      'Align product storytelling with brand identity through close collaboration with creative and culinary teams',
+    ],
     channels: [
       'Content strategy',
       'Aggregator platform optimisation',
