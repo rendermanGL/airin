@@ -16,7 +16,8 @@ import DocumentViewer from "@/pages/DocumentViewer";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import { motion, AnimatePresence } from "framer-motion";
-import HudCursor from "@/components/HudCursor";
+import InteractionRoot from "@/components/interactions/InteractionRoot";
+import StagingBadge from "@/components/StagingBadge";
 
 function Router() {
   return (
@@ -43,7 +44,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <HudCursor />
+        <InteractionRoot />
+        <StagingBadge />
         <Toaster />
         <Router />
       </TooltipProvider>

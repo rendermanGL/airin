@@ -116,19 +116,19 @@ export default function Hero() {
             <div className="sep-iris" />
 
             <div className="stat-strip">
-              <div className="stat-tile">
+              <div className="stat-tile" data-cursor-shape="square">
                 <span className="stat-val" style={{ color: '#A378FF' }}>6+</span>
                 <span className="stat-lbl">Years</span>
               </div>
-              <div className="stat-tile">
+              <div className="stat-tile" data-cursor-shape="square">
                 <span className="stat-val">UAE</span>
                 <span className="stat-lbl">Market</span>
               </div>
-              <div className="stat-tile">
+              <div className="stat-tile" data-cursor-shape="diamond">
                 <span className="stat-val">GCC</span>
                 <span className="stat-lbl">Region</span>
               </div>
-              <div className="stat-tile">
+              <div className="stat-tile" data-cursor-shape="hex">
                 <span className="stat-val" style={{ fontSize: '0.68rem' }}>F&amp;B · Life · Tech</span>
                 <span className="stat-lbl">Sectors</span>
               </div>

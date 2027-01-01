@@ -1,9 +1,15 @@
 import express, { type Request, Response, NextFunction } from "express";
 import session from "express-session";
 import { registerRoutes } from "./routes";
-import { setupVite, serveStatic, log } from "./vite";
+import { serveStatic } from "./static";
+import { log } from "./log";
+import { applyStagingHeaders, publishStagingRobotsFile, registerStagingRobots } from "./staging";
 
 const app = express();
+applyStagingHeaders(app);
+// Staging robots.txt must win over any static file middleware or Hostinger public file.
+registerStagingRobots(app);
+publishStagingRobotsFile();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -59,19 +65,17 @@ app.use((req, res, next) => {
     throw err;
   });
 
-  // importantly only setup vite in development and after
-  // setting up all the other routes so the catch-all route
-  // doesn't interfere with the other routes
-  if (app.get("env") === "development") {
+  // Production is the default, including when NODE_ENV is unset.
+  // Vite middleware runs only when NODE_ENV is explicitly "development".
+  if (process.env.NODE_ENV === "development") {
+    const { setupVite } = await import("./vite");
     await setupVite(app, server);
   } else {
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on port 5000
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = 5000;
+  // Hostinger and other hosts may assign PORT. Default remains 5000.
+  const port = Number(process.env.PORT) || 5000;
   server.listen({
     port,
     host: "0.0.0.0",

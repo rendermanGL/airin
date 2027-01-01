@@ -19,7 +19,7 @@ export default function CaseStudyCard({ study }: Props) {
   const statusClass = study.status === 'Active' ? 'active' : 'complete';
 
   return (
-    <article className="pf-card pf-reveal" data-testid={`case-${study.fileId}`}>
+    <article className="pf-card pf-reveal" data-testid={`case-${study.fileId}`} data-cursor-shape="hex">
       <span className="pfc-tl" />
       <span className="pfc-tr" />
       <span className="pfc-bl" />
