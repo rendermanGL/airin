@@ -3,12 +3,15 @@ import session from "express-session";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { log } from "./log";
-import { applyStagingHeaders, registerStagingRobots } from "./staging";
+import { applyStagingHeaders, publishStagingRobotsFile, registerStagingRobots } from "./staging";
 
 const app = express();
+applyStagingHeaders(app);
+// Staging robots.txt must win over any static file middleware or Hostinger public file.
+registerStagingRobots(app);
+publishStagingRobotsFile();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-applyStagingHeaders(app);
 
 // Session configuration
 app.use(session({
@@ -53,7 +56,6 @@ app.use((req, res, next) => {
 
 (async () => {
   const server = await registerRoutes(app);
-  registerStagingRobots(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

@@ -1,7 +1,7 @@
 import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
-import { isStagingEnabled, sendHtmlFile } from "./staging";
+import { isStagingEnabled, registerStagingRobots, sendHtmlFile } from "./staging";
 
 export function serveStatic(app: Express) {
   const distPath = path.resolve(import.meta.dirname, "public");
@@ -11,6 +11,9 @@ export function serveStatic(app: Express) {
       `Could not find the build directory: ${distPath}, make sure to build the client first`,
     );
   }
+
+  // Keep this ahead of express.static so a public/robots.txt cannot bypass the staging guard.
+  registerStagingRobots(app);
 
   if (!isStagingEnabled()) {
     app.use(express.static(distPath));

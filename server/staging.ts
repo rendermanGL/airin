@@ -1,5 +1,8 @@
 import fs from "fs";
+import path from "path";
 import type { Express, Request, Response, NextFunction } from "express";
+
+const STAGING_ROBOTS = "User-agent: *\nDisallow: /\n";
 
 const LIVE_ORIGIN = "https://airinjohn.com";
 const STAGING_HOST_PATTERN = /https?:\/\/(?:www\.)?testing\.airinjohn\.com/gi;
@@ -25,8 +28,39 @@ export function registerStagingRobots(app: Express) {
       next();
       return;
     }
-    res.type("text/plain").send("User-agent: *\nDisallow: /\n");
+    res.type("text/plain").send(STAGING_ROBOTS);
   });
+}
+
+function stagingRobotsTargets(): string[] {
+  const cwd = process.cwd();
+  return [
+    path.join(cwd, "robots.txt"),
+    path.join(cwd, "public", "robots.txt"),
+    path.join(cwd, "dist", "public", "robots.txt"),
+    path.join(cwd, "public_html", "robots.txt"),
+    path.resolve(cwd, "..", "public_html", "robots.txt"),
+    path.resolve(cwd, "..", "..", "public_html", "robots.txt"),
+    path.resolve(cwd, "..", "..", "..", "public_html", "robots.txt"),
+    path.join(import.meta.dirname, "public", "robots.txt"),
+  ];
+}
+
+export function publishStagingRobotsFile() {
+  if (!isStagingEnabled()) return;
+
+  for (const filePath of stagingRobotsTargets()) {
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) continue;
+    const alreadyPresent = fs.existsSync(filePath);
+    const publicDir = dir.endsWith(`${path.sep}public`) || dir.endsWith(`${path.sep}public_html`);
+    if (!alreadyPresent && !publicDir) continue;
+    try {
+      fs.writeFileSync(filePath, STAGING_ROBOTS);
+    } catch {
+      // Hostinger may serve a static robots.txt from a directory this process cannot write.
+    }
+  }
 }
 
 function liveUrlForRequest(req: Request): string {
