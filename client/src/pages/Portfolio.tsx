@@ -151,6 +151,7 @@ export default function Portfolio() {
                 className={`pf-card pf-reveal ${p.fullWidth ? 'pf-span-2' : ''}`}
                 style={{ transitionDelay: `${index * 80}ms` }}
                 data-testid={`pillar-${p.id}`}
+                data-cursor-shape={p.fullWidth ? "brackets" : "hex"}
               >
                 <span className="pfc-tl" />
                 <span className="pfc-tr" />

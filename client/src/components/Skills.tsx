@@ -144,6 +144,14 @@ export default function Skills() {
           {capabilities.map((cap) => (
             <motion.div
               key={cap.id}
+              className="cap-card"
+              data-cursor-shape={
+                cap.id === "CAP_01" || cap.id === "CAP_02"
+                  ? "diamond"
+                  : cap.id === "CAP_03" || cap.id === "CAP_04"
+                    ? "hex"
+                    : "brackets"
+              }
               variants={cardVariants}
               style={{
                 background: "rgba(0, 0, 0, 0.02)",

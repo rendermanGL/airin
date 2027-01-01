@@ -240,7 +240,7 @@ export default function ContentWritingSamples() {
               const IconComponent = category.icon;
 
               return (
-                <div key={category.id} className="case-file case-reveal" style={{ animationDelay: `${catIdx * 100}ms` }}>
+                <div key={category.id} className="case-file case-reveal" data-cursor-shape="brackets" style={{ animationDelay: `${catIdx * 100}ms` }}>
                   <div className="case-corner tl" />
                   <div className="case-corner tr" />
 
@@ -266,6 +266,7 @@ export default function ContentWritingSamples() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="doc-tile"
+                          data-cursor-shape="cross"
                         >
                           <div className="doc-tile-id">{sample.docId}</div>
                           <div className="doc-tile-cat">{sample.categoryLabel}</div>

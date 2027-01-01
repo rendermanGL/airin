@@ -22,6 +22,7 @@ export default function Testimonials() {
             <motion.div
               key={testimonial.id}
               className="glass-panel p-8"
+              data-cursor-shape="ring"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
