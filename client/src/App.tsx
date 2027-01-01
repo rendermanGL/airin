@@ -17,6 +17,7 @@ import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import { motion, AnimatePresence } from "framer-motion";
 import InteractionRoot from "@/components/interactions/InteractionRoot";
+import StagingBadge from "@/components/StagingBadge";
 
 function Router() {
   return (
@@ -44,6 +45,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <InteractionRoot />
+        <StagingBadge />
         <Toaster />
         <Router />
       </TooltipProvider>
